@@ -1,0 +1,53 @@
+<mujoco model="KODA envelope v0">
+  <compiler angle="degree"/>
+  <option timestep="0.002" integrator="implicitfast"/>
+  <default><joint damping=".05" armature=".002"/><geom friction=".7 .005 .001"/><position kp="18" kv=".6" forcerange="-1.5 1.5"/></default>
+  <worldbody><geom name="floor" type="plane" size="2 2 .02"/>
+    <body name="trunk" pos="0 0 .19"><freejoint/><geom type="box" size=".12 .06 .03" mass="1.108"/>
+      <body name="battery" pos="-.025 0 0"><geom type="box" size=".045 .018 .012" mass=".26" contype="0" conaffinity="0"/></body>
+      <body name="FL" pos="0.1 0.055 0"><joint name="FLr" axis="1 0 0" range="-30 30"/>
+        <geom type="capsule" fromto="0 0 0 0 0.035 0" size=".011" mass=".09"/>
+        <body pos="0 0.035 0"><joint name="FLh" axis="0 -1 0" range="-65 65"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -.085" size=".009" mass=".105"/>
+          <body pos="0 0 -.085"><joint name="FLk" axis="0 1 0" range="10 125"/>
+            <geom type="capsule" fromto="0 0 0 0 0 -.095" size=".008" mass=".073"/>
+            <geom name="footFL" pos="0 0 -.095" type="sphere" size=".013" mass=".015"/>
+          </body></body></body>
+      <body name="FR" pos="0.1 -0.055 0"><joint name="FRr" axis="-1 0 0" range="-30 30"/>
+        <geom type="capsule" fromto="0 0 0 0 -0.035 0" size=".011" mass=".09"/>
+        <body pos="0 -0.035 0"><joint name="FRh" axis="0 -1 0" range="-65 65"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -.085" size=".009" mass=".105"/>
+          <body pos="0 0 -.085"><joint name="FRk" axis="0 1 0" range="10 125"/>
+            <geom type="capsule" fromto="0 0 0 0 0 -.095" size=".008" mass=".073"/>
+            <geom name="footFR" pos="0 0 -.095" type="sphere" size=".013" mass=".015"/>
+          </body></body></body>
+      <body name="RL" pos="-0.1 0.055 0"><joint name="RLr" axis="1 0 0" range="-30 30"/>
+        <geom type="capsule" fromto="0 0 0 0 0.035 0" size=".011" mass=".09"/>
+        <body pos="0 0.035 0"><joint name="RLh" axis="0 -1 0" range="-65 65"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -.085" size=".009" mass=".105"/>
+          <body pos="0 0 -.085"><joint name="RLk" axis="0 1 0" range="10 125"/>
+            <geom type="capsule" fromto="0 0 0 0 0 -.095" size=".008" mass=".073"/>
+            <geom name="footRL" pos="0 0 -.095" type="sphere" size=".013" mass=".015"/>
+          </body></body></body>
+      <body name="RR" pos="-0.1 -0.055 0"><joint name="RRr" axis="-1 0 0" range="-30 30"/>
+        <geom type="capsule" fromto="0 0 0 0 -0.035 0" size=".011" mass=".09"/>
+        <body pos="0 -0.035 0"><joint name="RRh" axis="0 -1 0" range="-65 65"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -.085" size=".009" mass=".105"/>
+          <body pos="0 0 -.085"><joint name="RRk" axis="0 1 0" range="10 125"/>
+            <geom type="capsule" fromto="0 0 0 0 0 -.095" size=".008" mass=".073"/>
+            <geom name="footRR" pos="0 0 -.095" type="sphere" size=".013" mass=".015"/>
+          </body></body></body>
+    </body></worldbody>
+  <actuator><position joint="FLr"/>
+    <position joint="FLh"/>
+    <position joint="FLk"/>
+    <position joint="FRr"/>
+    <position joint="FRh"/>
+    <position joint="FRk"/>
+    <position joint="RLr"/>
+    <position joint="RLh"/>
+    <position joint="RLk"/>
+    <position joint="RRr"/>
+    <position joint="RRh"/>
+    <position joint="RRk"/></actuator>
+</mujoco>

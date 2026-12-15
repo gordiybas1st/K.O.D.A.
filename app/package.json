@@ -1,0 +1,17 @@
+{
+  "name": "koda-project-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Статический сайт инженерного проекта KODA для GitHub Pages",
+  "scripts": {
+    "predev": "node sync.mjs",
+    "dev": "node server.mjs",
+    "prebuild": "node sync.mjs",
+    "build": "node build.mjs",
+    "test": "node validate.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

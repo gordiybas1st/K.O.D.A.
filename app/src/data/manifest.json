@@ -1,0 +1,102 @@
+[
+  {
+    "path": "downloads/PROJECT_GUIDE.md",
+    "bytes": 12211
+  },
+  {
+    "path": "downloads/PROJECT_STATUS.md",
+    "bytes": 2618
+  },
+  {
+    "path": "downloads/NEXT_ACTIONS.md",
+    "bytes": 2379
+  },
+  {
+    "path": "downloads/ROADMAP.md",
+    "bytes": 2922
+  },
+  {
+    "path": "downloads/TASKS.md",
+    "bytes": 10349
+  },
+  {
+    "path": "downloads/CHANGELOG.md",
+    "bytes": 7786
+  },
+  {
+    "path": "downloads/KODA_SPEC.md",
+    "bytes": 29510
+  },
+  {
+    "path": "downloads/docs/DOCUMENTATION_INDEX.md",
+    "bytes": 5923
+  },
+  {
+    "path": "downloads/docs/mini/FUNCTIONAL_SPEC.md",
+    "bytes": 7448
+  },
+  {
+    "path": "downloads/docs/mini/TECHNICAL_DESIGN.md",
+    "bytes": 13365
+  },
+  {
+    "path": "downloads/docs/mini/IMPLEMENTATION_PLAN.md",
+    "bytes": 9915
+  },
+  {
+    "path": "downloads/docs/mini/TEST_AND_ACCEPTANCE.md",
+    "bytes": 8176
+  },
+  {
+    "path": "downloads/docs/mini/RISKS_AND_OPEN_QUESTIONS.md",
+    "bytes": 7381
+  },
+  {
+    "path": "downloads/docs/education/LEARNING_PLAN.md",
+    "bytes": 7265
+  },
+  {
+    "path": "downloads/docs/safety/SAFETY.md",
+    "bytes": 3249
+  },
+  {
+    "path": "downloads/docs/engineering/DECISION_LOG.md",
+    "bytes": 5135
+  },
+  {
+    "path": "downloads/docs/engineering/REQUIREMENTS.md",
+    "bytes": 5131
+  },
+  {
+    "path": "downloads/docs/engineering/RISK_REGISTER.md",
+    "bytes": 5817
+  },
+  {
+    "path": "downloads/docs/engineering/FMEA.csv",
+    "bytes": 6691
+  },
+  {
+    "path": "downloads/docs/research/SOURCES.md",
+    "bytes": 3586
+  },
+  {
+    "path": "downloads/procurement/KODA_MINI_BOM.csv",
+    "bytes": 11235
+  },
+  {
+    "path": "downloads/procurement/KODA_MINI_PURCHASE_PLAN.md",
+    "bytes": 12043
+  },
+  {
+    "path": "downloads/procurement/BUDGET.md",
+    "bytes": 4061
+  },
+  {
+    "path": "downloads/hardware/BOM.csv",
+    "bytes": 28361
+  },
+  {
+    "path": "downloads/reports/VERIFICATION.md",
+    "bytes": 5532
+  }
+]

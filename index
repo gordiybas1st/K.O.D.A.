@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KODA — Инженерный проект четвероногого робота-компаньона</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-white: #F7F8FA;
+      --surface-white: #FFFFFF;
+      --joint-dark: #131417;
+      --joint-card: #1C1E24;
+      --accent-orange: #FF5500;
+      --accent-orange-glow: rgba(255, 85, 0, 0.25);
+      --text-main: #131417;
+      --text-muted: #5A606E;
+      --text-light: #F7F8FA;
+      --border-light: #E2E5EC;
+      --border-dark: #2C303A;
+
+      /* Status colors */
+      --st-verified: #10B981;
+      --st-calculated: #3B82F6;
+      --st-simulated: #8B5CF6;
+      --st-assumption: #F59E0B;
+      --st-experiment: #EC4899;
+      --st-blocked: #EF4444;
+      --st-rejected: #6B7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-white);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    code, pre, .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 248, 250, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .logo-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-orange);
+      box-shadow: 0 0 12px var(--accent-orange);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent-orange);
+    }
+
+    .rev-badge {
+      font-size: 0.75rem;
+      background: var(--joint-dark);
+      color: var(--text-light);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 4.5rem 0 5.5rem;
+      background: radial-gradient(circle at 80% 20%, rgba(255, 85, 0, 0.07), transparent 45%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-orange);
+      background: rgba(255, 85, 0, 0.1);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent-orange);
+      color: #fff;
+      box-shadow: 0 8px 20px var(--accent-orange-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: #e64d00;
+    }
+
+    .btn-dark {
+      background: var(--joint-dark);
+      color: #fff;
+    }
+
+    .btn-dark:hover {
+      transform: translateY(-2px);
+      background: #252830;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .metric-item span {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .metric-item small {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    /* Interactive KODA Visor / Face Widget */
+    .visor-wrapper {
+      background: var(--surface-white);
+      border: 2px solid var(--border-light);
+      border-radius: 32px;
+      padding: 1.5rem;
+      box-shadow: 0 24px 48px rgba(19, 20, 23, 0.08);
+      position: relative;
+    }
+
+    .visor-ears {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      margin-bottom: -10px;
+    }
+
+    .ear {
+      width: 48px;
+      height: 36px;
+      background: var(--joint-dark);
+      border-radius: 18px 18px 4px 4px;
+      border-top: 4px solid var(--visor-color, var(--accent-orange));
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .visor-wrapper:hover .ear.left { transform: rotate(-6deg); }
+    .visor-wrapper:hover .ear.right { transform: rotate(6deg); }
+
+    .visor-screen {
+      background: #0B0C0E;
+      border-radius: 24px;
+      height: 250px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid #22252D;
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.9), 0 0 25px var(--visor-glow, rgba(255, 85, 0, 0.25));
+      overflow: hidden;
+      cursor: pointer;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .visor-led-strip {
+      position: absolute;
+      bottom: 0;
+      left: 15%;
+      right: 15%;
+      height: 5px;
+      border-radius: 5px 5px 0 0;
+      background: var(--visor-color, var(--accent-orange));
+      box-shadow: 0 0 15px var(--visor-color, var(--accent-orange));
+      transition: all 0.3s ease;
+    }
+
+    .eyes-container {
+      display: flex;
+      gap: 3.2rem;
+      align-items: center;
+    }
+
+    .eye {
+      width: 54px;
+      height: 68px;
+      background: var(--visor-color, var(--accent-orange));
+      border-radius: 24px;
+      box-shadow: 0 0 22px var(--visor-color, var(--accent-orange));
+      position: relative;
+      animation: blink 5s infinite;
+      transition: all 0.3s ease;
+    }
+
+    .eye::after {
+      content: '';
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 12px;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 50%;
+    }
+
+    .eye.happy {
+      height: 34px;
+      border-radius: 34px 34px 6px 6px;
+    }
+
+    .eye.alert {
+      height: 44px;
+      border-radius: 8px;
+    }
+
+    @keyframes blink {
+      0%, 94%, 100% { transform: scaleY(1); }
+      97% { transform: scaleY(0.08); }
+    }
+
+    .visor-status-text {
+      margin-top: 1.2rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: #9CA3AF;
+      letter-spacing: 0.05em;
+    }
+
+    .led-controls {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      justify-content: center;
+    }
+
+    .led-btn {
+      font-size: 0.75rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-white);
+      cursor: pointer;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s;
+    }
+
+    .led-btn:hover, .led-btn.active {
+      border-color: var(--joint-dark);
+      background: var(--joint-dark);
+      color: #fff;
+    }
+
+    .led-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* Section Headings */
+    .section-header {
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 680px;
+    }
+
+    /* Profile Switcher & Cards */
+    .dark-section {
+      background: var(--joint-dark);
+      color: var(--text-light);
+    }
+
+    .dark-section .section-header p {
+      color: #9CA3AF;
+    }
+
+    .profile-toggle {
+      display: inline-flex;
+      background: var(--joint-card);
+      padding: 0.35rem;
+      border-radius: 14px;
+      border: 1px solid var(--border-dark);
+      margin-bottom: 2.5rem;
+    }
+
+    .toggle-btn {
+      padding: 0.65rem 1.35rem;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: #9CA3AF;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .toggle-btn.active {
+      background: var(--accent-orange);
+      color: #fff;
+    }
+
+    .comparison-table-wrap {
+      overflow-x: auto;
+      background: var(--joint-card);
+      border-radius: 20px;
+      border: 1px solid var(--border-dark);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-dark);
+      font-size: 0.93rem;
+    }
+
+    th {
+      color: #9CA3AF;
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .highlight-col {
+      background: rgba(255, 85, 0, 0.08);
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .b-verified { background: rgba(16, 185, 129, 0.15); color: #10B981; }
+    .b-calculated { background: rgba(59, 130, 246, 0.15); color: #3B82F6; }
+    .b-simulated { background: rgba(139, 92, 246, 0.15); color: #8B5CF6; }
+    .b-assumption { background: rgba(245, 158, 11, 0.15); color: #F59E0B; }
+    .b-experiment { background: rgba(236, 72, 153, 0.15); color: #EC4899; }
+    .b-blocked { background: rgba(239, 68, 68, 0.15); color: #EF4444; }
+    .b-rejected { background: rgba(107, 114, 128, 0.2); color: #9CA3AF; }
+
+    /* Cards Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 1.75rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(19, 20, 23, 0.06);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .card li {
+      padding: 0.45rem 0;
+      border-bottom: 1px dashed var(--border-light);
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .card li:last-child {
+      border-bottom: none;
+    }
+
+    /* Architecture Diagram Box */
+    .arch-box {
+      background: var(--joint-dark);
+      color: #E5E7EB;
+      border-radius: 20px;
+      padding: 2rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      border: 1px solid var(--border-dark);
+    }
+
+    .arch-accent { color: var(--accent-orange); font-weight: 700; }
+    .arch-blue { color: #60A5FA; }
+    .arch-green { color: #34D399; }
+
+    /* Capabilities Matrix */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .cap-item {
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    /* Roadmap Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .step-card {
+      background: var(--joint-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 18px;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .step-card.current {
+      border-color: var(--accent-orange);
+      box-shadow: 0 0 25px rgba(255, 85, 0, 0.15);
+    }
+
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent-orange);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .step-card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-card p {
+      font-size: 0.88rem;
+      color: #9CA3AF;
+    }
+
+    /* Next Actions Banner */
+    .action-box {
+      background: linear-gradient(135deg, #131417 0%, #23262F 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 2.5rem;
+      border-left: 6px solid var(--accent-orange);
+    }
+
+    .action-list {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .action-step {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 1.2rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .action-step strong {
+      color: var(--accent-orange);
+      display: block;
+      margin-bottom: 0.35rem;
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--joint-dark);
+      color: #9CA3AF;
+      padding: 3rem 0;
+      border-top: 1px solid var(--border-dark);
+      font-size: 0.88rem;
+    }
+
+    .footer-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-dot"></span>
+        KODA
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#profiles">Профили</a></li>
+          <li><a href="#architecture">Архитектура</a></li>
+          <li><a href="#capabilities">Возможности</a></li>
+          <li><a href="#status">Статус и тесты</a></li>
+          <li><a href="#roadmap">Маршрут</a></li>
+        </ul>
+      </nav>
+      <span class="rev-badge mono">REV 0.1 · 13.12.2026</span>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Quadruped Companion Robot · Open Engineering</div>
+        <h1>От одной сервы до умного робота-компаньона</h1>
+        <p class="hero-subtitle">
+          Инженерный проект четвероногого робота с 12 степенями свободы, бело-чёрным корпусом,
+          анимированной мордочкой и локальным ИИ. Разрабатывается командой из двух участников:
+          от стендовых испытаний до автономного поведения.
+        </p>
+        <div class="hero-actions">
+          <a href="#next-actions" class="btn btn-primary">Ближайшие действия (Этап M1)</a>
+          <a href="#profiles" class="btn btn-dark">Сравнить KODA-mini и v1.0</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric-item">
+            <span>12 DOF</span>
+            <small>4 лапы × 3 оси (таз, бедро, колено)</small>
+          </div>
+          <div class="metric-item">
+            <span>14 940 ₽</span>
+            <small>Стартовая смета KODA-mini <span class="badge b-assumption">ASSUMPTION</span></small>
+          </div>
+          <div class="metric-item">
+            <span>11 прогонов</span>
+            <small>Симуляция в MuJoCo <span class="badge b-simulated">SIMULATED</span></small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Visor -->
+      <div class="visor-wrapper" id="visorCard">
+        <div class="visor-ears">
+          <div class="ear left"></div>
+          <div class="ear right"></div>
+        </div>
+        <div class="visor-screen" id="visorScreen" title="Нажмите, чтобы сменить выражение глаз">
+          <div class="eyes-container">
+            <div class="eye" id="eyeLeft"></div>
+            <div class="eye" id="eyeRight"></div>
+          </div>
+          <div class="visor-status-text" id="visorStatusText">STATE: NORMAL_OPERATION · WS2812B</div>
+          <div class="visor-led-strip"></div>
+        </div>
+        <div class="led-controls">
+          <button class="led-btn active" onclick="setVisorMode('#FF5500', 'NORMAL_OPERATION', 'normal', this)">
+            <span class="led-swatch" style="background:#FF5500"></span>Обычная работа
+          </button>
+          <button class="led-btn" onclick="setVisorMode('#38BDF8', 'ACTIVE_DIALOG', 'happy', this)">
+            <span class="led-swatch" style="background:#38BDF8"></span>Общение
+          </button>
+          <button class="led-btn" onclick="setVisorMode('#A855F7', 'LOCAL_AI_THINKING', 'normal', this)">
+            <span class="led-swatch" style="background:#A855F7"></span>Работа ИИ
+          </button>
+          <button class="led-btn" onclick="setVisorMode('#10B981', 'CHARGED_100%', 'happy', this)">
+            <span class="led-swatch" style="background:#10B981"></span>Заряжен
+          </button>
+          <button class="led-btn" onclick="setVisorMode('#EF4444', 'LOW_BATTERY / ERR', 'alert', this)">
+            <span class="led-swatch" style="background:#EF4444"></span>Ошибка / Заряд
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Two Profiles Comparison -->
+  <section id="profiles" class="dark-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Два инженерных профиля проекта</h2>
+        <p>
+          Профили строго разделены по сметам и BOM. Стартовый практический маршрут —
+          <strong>KODA-mini</strong>; полная версия <strong>KODA v1.0</strong> — цель дальнейшего развития.
+        </p>
+      </div>
+
+      <div class="profile-toggle">
+        <button class="toggle-btn active" onclick="highlightProfile('mini', this)">Фокус: KODA-mini (Старт)</button>
+        <button class="toggle-btn" onclick="highlightProfile('full', this)">Фокус: Полный KODA v1.0</button>
+      </div>
+
+      <div class="comparison-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Параметр</th>
+              <th id="th-mini" class="highlight-col">KODA-mini — стартовый маршрут</th>
+              <th id="th-full">Полный KODA — цель развития</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Назначение</strong></td>
+              <td class="col-mini highlight-col">Учебный четвероногий робот</td>
+              <td class="col-full">Робот-компаньон с восприятием и речью</td>
+            </tr>
+            <tr>
+              <td><strong>Кинематика</strong></td>
+              <td class="col-mini highlight-col">4 лапы × 3 оси (12 DOF)</td>
+              <td class="col-full">4 лапы × 3 оси (до 16 DOF с шеей и ушами)</td>
+            </tr>
+            <tr>
+              <td><strong>Приводы</strong></td>
+              <td class="col-mini highlight-col">12+1 × MG996R 180° (кандидат)</td>
+              <td class="col-full">12+1 × DS3225 / DS3218 Pro 20KG</td>
+            </tr>
+            <tr>
+              <td><strong>Вычислители</strong></td>
+              <td class="col-mini highlight-col">1 × ESP32-S3 + PCA9685</td>
+              <td class="col-full">Motion ESP32-S3 + XIAO ESP32S3 Sense + ПК</td>
+            </tr>
+            <tr>
+              <td><strong>Ориентация и датчики</strong></td>
+              <td class="col-mini highlight-col">MPU6050, контроль напряжения</td>
+              <td class="col-full">BNO085 9-DOF, 4× FSR402, 2× VL53L1X, TTP223, INA226</td>
+            </tr>
+            <tr>
+              <td><strong>Мордочка и мультимедиа</strong></td>
+              <td class="col-mini highlight-col">Простой TFT-экран и световая индикация</td>
+              <td class="col-full">TFT IPS 2.4″ ST7789, камера, микрофон, MAX98357A, WS2812B</td>
+            </tr>
+            <tr>
+              <td><strong>Движение</strong></td>
+              <td class="col-mini highlight-col">Позы («стоять», «сидеть», «лежать») и статическая походка</td>
+              <td class="col-full">Статическая походка + расширенные режимы баланса</td>
+            </tr>
+            <tr>
+              <td><strong>Локальный ИИ</strong></td>
+              <td class="col-mini highlight-col">Отсутствует (команды с ПК по Wi-Fi)</td>
+              <td class="col-full">Ollama (Qwen 2.5 3B), YOLO Nano, Whisper Tiny, Piper TTS</td>
+            </tr>
+            <tr>
+              <td><strong>Целевая масса</strong></td>
+              <td class="col-mini highlight-col">≤ 1,5 кг <span class="badge b-assumption">ASSUMPTION</span></td>
+              <td class="col-full">≤ 2,5 кг (сценарий 2322 г <span class="badge b-calculated">CALCULATED</span>)</td>
+            </tr>
+            <tr>
+              <td><strong>Ориентир сметы</strong></td>
+              <td class="col-mini highlight-col"><strong>14 940 ₽</strong> (этап M1: 4 207 ₽)</td>
+              <td class="col-full"><strong>60 122–82 322 ₽</strong> (без инструментов)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Architecture -->
+  <section id="architecture">
+    <div class="container">
+      <div class="section-header">
+        <h2>Инженерная архитектура и ограничения</h2>
+        <p>
+          Безопасность и физика первичны: силовые контуры отделены от логики, а серийная закупка
+          заблокирована до стендовых испытаний одной лапы.
+        </p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 2rem;">
+        <div class="card">
+          <h3>Механика и моменты <span class="badge b-calculated">CALCULATED</span></h3>
+          <p style="font-size:0.9rem; color:var(--text-muted);">
+            Для KODA-mini (1,5 кг, две опоры, коэф. динамики 1.3 и запас 1.5) расчётный момент колена:
+          </p>
+          <ul>
+            <li><span>Плечо 40 мм</span><strong>0,574 Н·м</strong></li>
+            <li><span>Плечо 50 мм</span><strong>0,717 Н·м</strong></li>
+            <li><span>Сценарий 2,5 кг / 80 мм</span><strong>1,912 Н·м</strong></li>
+            <li><span>Корпус и шарниры</span><strong>PETG + TPU 95A, 625ZZ</strong></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Питание и защита <span class="badge b-rejected">STRICT RULES</span></h3>
+          <p style="font-size:0.9rem; color:var(--text-muted);">
+            Прямое питание низковольтных серв от 3S LiPo (до 12,6 В) категорически запрещено.
+          </p>
+          <ul>
+            <li><span>Батарея</span><strong>LiPo 3S 11.1V 3000mAh</strong></li>
+            <li><span>Силовая ветвь</span><strong>Понижающий UBEC + предохранитель</strong></li>
+            <li><span>Питание логики</span><strong>Отдельная линия 5 В</strong></li>
+            <li><span>Аварийный стоп</span><strong>Аппаратный размыкатель</strong></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Программный стек <span class="badge b-verified">VERIFIED</span></h3>
+          <p style="font-size:0.9rem; color:var(--text-muted);">
+            Критический контур движения изолирован от Wi-Fi и мультимедиа с контролем CRC и таймаутов.
+          </p>
+          <ul>
+            <li><span>Прошивки MCU</span><strong>C++ / PlatformIO / FreeRTOS</strong></li>
+            <li><span>CAD и симуляция</span><strong>FreeCAD, MuJoCo (11 сцен.)</strong></li>
+            <li><span>Зрение и голос (ПК)</span><strong>OpenCV, YOLO, Whisper, Piper</strong></li>
+            <li><span>Локальная LLM (ПК)</span><strong>Ollama / Qwen 2.5 3B + SQLite</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="arch-box">
+<span class="arch-accent">[НОУТБУК / ПК]</span>  Локальный ИИ (Qwen 2.5), Зрение (YOLO), Речь (Whisper/Piper), Память (SQLite)
+       │
+       ├── <span class="arch-blue">Wi-Fi (WebSocket / UDP · высокоуровневые команды, таймаут остановки)</span>
+       ▼
+<span class="arch-accent">[XIAO ESP32S3 Sense]</span>  Камера, микрофон, звук (MAX98357A), мордочка (TFT ST7789), подсветка (WS2812B)
+       │
+       ├── <span class="arch-blue">UART (пакеты с CRC и проверкой свежести сеанса)</span>
+       ▼
+<span class="arch-accent">[ESP32-S3 Motion]</span>  Обратная кинематика, статическая походка, защита по наклону
+       ├──► <span class="arch-green">I²C (через TCA9548A)</span> ──► IMU (BNO085 / MPU6050), VL53L1X, INA226, FSR402
+       └──► <span class="arch-green">PWM (PCA9685)</span> ───────► 12 приводов лап (силовое питание через отдельные UBEC)
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities Matrix -->
+  <section id="capabilities" style="background: #EFF1F5;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Матрица реализуемости функций</h2>
+        <p>
+          Честная инженерная оценка возможностей конструкции на основе концепта и расчётов:
+          🟢 целевая реализуемая функция, 🟡 требует исследований баланса, 🔴 вне рамок текущей механики.
+        </p>
+      </div>
+
+      <div class="cap-grid">
+        <div class="cap-item"><span>Бело-чёрный корпус</span><span>🟢</span></div>
+        <div class="cap-item"><span>Оранжевая подсветка</span><span>🟢</span></div>
+        <div class="cap-item"><span>Анимированные глаза</span><span>🟢</span></div>
+        <div class="cap-item"><span>Декоративные ушки</span><span>🟢</span></div>
+        <div class="cap-item"><span>Голосовое общение (v1.0)</span><span>🟢</span></div>
+        <div class="cap-item"><span>Компьютерное зрение (v1.0)</span><span>🟢</span></div>
+        <div class="cap-item"><span>Ходьба на 4 лапах</span><span>🟢</span></div>
+        <div class="cap-item"><span>Позы «сидеть» и «лежать»</span><span>🟢</span></div>
+        <div class="cap-item"><span>Подача лапы</span><span>🟡</span></div>
+        <div class="cap-item"><span>Танцы и баланс</span><span>🟡</span></div>
+        <div class="cap-item"><span>Динамический бег</span><span>🟡</span></div>
+        <div class="cap-item"><span>Прыжки и сальто</span><span>🔴</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verification & Status -->
+  <section id="status">
+    <div class="container">
+      <div class="section-header">
+        <h2>Состояние проекта на 13.12.2026</h2>
+        <p>
+          Документарная готовность ревизии 0.1 достигнута: 12 автотестов пройдены,
+          но физические закупки и испытания ещё впереди.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Реестр инженерных статусов</h3>
+          <ul>
+            <li>
+              <span><span class="badge b-verified">VERIFIED</span></span>
+              <span>Спецификация, CAD-модели, прошивка стенда и 12 автотестов</span>
+            </li>
+            <li>
+              <span><span class="badge b-calculated">CALCULATED</span></span>
+              <span>Баланс масс, ЦМ, моменты суставов, бюджеты и энергопотребление</span>
+            </li>
+            <li>
+              <span><span class="badge b-simulated">SIMULATED</span></span>
+              <span>11 трёхсекундных прогонов 12-осевой модели в MuJoCo</span>
+            </li>
+            <li>
+              <span><span class="badge b-assumption">ASSUMPTION</span></span>
+              <span>Смета mini 14 940 ₽, масса ≤1,5 кг, КПД и трение в шарнирах</span>
+            </li>
+            <li>
+              <span><span class="badge b-experiment">EXPERIMENT_REQUIRED</span></span>
+              <span>Нагрев приводов, реальный ток, люфты, автономность и задержка ИИ</span>
+            </li>
+            <li>
+              <span><span class="badge b-blocked">BLOCKED</span></span>
+              <span>Закупка всей серии приводов и финальные STL до теста одной лапы</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Модули репозитория KODA</h3>
+          <ul>
+            <li><code>KODA Mechanics</code><span>3D-модели корпуса и лап (STEP / STL)</span></li>
+            <li><code>KODA Electronics & Power</code><span>Схемы, распиновка GPIO и защита LiPo</span></li>
+            <li><code>KODA Motion & Safety</code><span>Кинематика, статическая походка, E-Stop</span></li>
+            <li><code>KODA Gateway & Face</code><span>Wi-Fi/UART протокол и анимации TFT</span></li>
+            <li><code>KODA Vision, Voice & Brain</code><span>YOLO, Whisper, Piper TTS и Qwen 2.5</span></li>
+            <li><code>KODA Simulator & Tests</code><span>Цифровой двойник MuJoCo и автотесты</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap & Next Actions -->
+  <section id="roadmap" class="dark-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Маршрут реализации</h2>
+        <p>Последовательный путь от инвентаризации и стенда одной оси до полноценного робота.</p>
+      </div>
+
+      <div class="timeline" style="margin-bottom: 3.5rem;">
+        <div class="step-card current">
+          <div class="step-num">ЭТАП 01 · ТЕКУЩИЙ</div>
+          <h4>Инвентаризация и М1</h4>
+          <p>Проверка инструментов, заём ЛБП и осциллографа, покупка стартового набора (до 4 207 ₽) и обмер одного MG996R 180°.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">ЭТАП 02</div>
+          <h4>Одна ось и одна лапа</h4>
+          <p>Тесты без нагрузки и под нагрузкой (M-T01…M-T04): проверка нагрева, тока, посадочного купона и аварийного отключения.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">ЭТАП 03</div>
+          <h4>4 лапы и статический шаг</h4>
+          <p>Допуск серии приводов, сборка рамы, калибровка 12 осей, перенос центра масс и первые шаги на ровной поверхности.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">ЭТАП 04</div>
+          <h4>Автономность, лицо и ИИ</h4>
+          <p>Интеграция АКБ с защитой, дисплея мордочки, подсветки WS2812B, а затем переход к камере, голосу и локальному ИИ на ПК.</p>
+        </div>
+      </div>
+
+      <!-- Next Actions -->
+      <div class="action-box" id="next-actions">
+        <span class="badge b-experiment" style="margin-bottom: 0.75rem;">КРИТИЧЕСКИЙ ЗАПРЕТ: НЕ ПОКУПАТЬ ВСЕ 12 ПРИВОДОВ СРАЗУ</span>
+        <h3 style="font-size: 1.5rem;">План ближайших действий команды</h3>
+        <div class="action-list">
+          <div class="action-step">
+            <strong>1. Оба участника</strong>
+            Подтвердить стартовый профиль KODA-mini, провести инвентаризацию и согласовать доступ к лабораторному источнику питания и осциллографу.
+          </div>
+          <div class="action-step">
+            <strong>2. Участник 2 (Механика и электроника)</strong>
+            Получить паспорт позиционного MG996R 180° (не 360°!), фото маркировки, габаритный чертёж и проверить тип шлица.
+          </div>
+          <div class="action-step">
+            <strong>3. Участник 1 (ПО и расчёты)</strong>
+            Подготовить протоколы испытаний M-T00…M-T03 и проверить стендовую прошивку с заблокированными пределами PWM до обмера.
+          </div>
+          <div class="action-step">
+            <strong>4. Закупка M1 (ориентир 4 207 ₽)</strong>
+            Оформить только тестовую корзину M1. Решение о покупке остальных серв принимается строго после успешного теста одной лапы.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-flex">
+      <div>
+        <strong style="color:#fff;">KODA Engineering Project</strong> · Ревизия документации 0.1 (13.12.2026)
+      </div>
+      <div class="mono" style="font-size: 0.8rem;">
+        Статус: Документарная готовность · Физическая сборка впереди
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Interactive Visor Mode Switcher
+    function setVisorMode(color, statusText, eyeState, btn) {
+      const screen = document.getElementById('visorScreen');
+      const card = document.getElementById('visorCard');
+      const textEl = document.getElementById('visorStatusText');
+      const eyeL = document.getElementById('eyeLeft');
+      const eyeR = document.getElementById('eyeRight');
+
+      card.style.setProperty('--visor-color', color);
+      screen.style.setProperty('--visor-color', color);
+      screen.style.setProperty('--visor-glow', color + '44');
+      textEl.textContent = 'STATE: ' + statusText + ' · WS2812B';
+
+      eyeL.className = 'eye';
+      eyeR.className = 'eye';
+      if (eyeState === 'happy') {
+        eyeL.classList.add('happy');
+        eyeR.classList.add('happy');
+      } else if (eyeState === 'alert') {
+        eyeL.classList.add('alert');
+        eyeR.classList.add('alert');
+      }
+
+      document.querySelectorAll('.led-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    // Click on screen cycles emotions
+    const modes = [
+      ['#FF5500', 'NORMAL_OPERATION', 'normal'],
+      ['#38BDF8', 'ACTIVE_DIALOG', 'happy'],
+      ['#A855F7', 'LOCAL_AI_THINKING', 'normal'],
+      ['#10B981', 'CHARGED_100%', 'happy'],
+      ['#EF4444', 'LOW_BATTERY / ERR', 'alert']
+    ];
+    let currentModeIdx = 0;
+
+    document.getElementById('visorScreen').addEventListener('click', () => {
+      currentModeIdx = (currentModeIdx + 1) % modes.length;
+      const btns = document.querySelectorAll('.led-btn');
+      setVisorMode(modes[currentModeIdx][0], modes[currentModeIdx][1], modes[currentModeIdx][2], btns[currentModeIdx]);
+    });
+
+    // Profile Column Highlighter
+    function highlightProfile(profile, btn) {
+      document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const miniCells = document.querySelectorAll('.col-mini, #th-mini');
+      const fullCells = document.querySelectorAll('.col-full, #th-full');
+
+      if (profile === 'mini') {
+        miniCells.forEach(c => c.classList.add('highlight-col'));
+        fullCells.forEach(c => c.classList.remove('highlight-col'));
+      } else {
+        fullCells.forEach(c => c.classList.add('highlight-col'));
+        miniCells.forEach(c => c.classList.remove('highlight-col'));
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+"""FreeCAD: choose the assembly STEP to load its individual part files."""
+from pathlib import Path
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+from PySide import QtGui
+
+selection = QtGui.QFileDialog.getOpenFileName(None, "Выберите KODA_FL.step", "", "STEP (*.step)")
+filename = selection[0] if isinstance(selection, tuple) else selection
+if filename:
+    directory = Path(filename).parent
+    files = sorted(directory.glob("[OABC]_*.step"))
+    if len(files) != 18:
+        raise ValueError("Распакуйте все 18 деталей в одну папку с KODA_FL.step")
+    shapes = [(path.stem, Part.read(str(path))) for path in files]
+    doc = App.newDocument("KODA_FL")
+    for name, shape in shapes:
+        obj = doc.addObject("Part::Feature",name)
+        obj.Label = name
+        obj.Shape = shape
+        if "servo" in name or "foot" in name:
+            color = (.12,.15,.20)
+        elif "drive" in name or "shaft" in name:
+            color = (1.,.32,.04)
+        elif "inner" in name or "outer" in name or "yoke" in name:
+            color = (.90,.92,.95)
+        else:
+            color = (.54,.60,.67)
+        obj.ViewObject.ShapeColor = color
+    Gui.activeDocument().activeView().viewAxonometric()
+    doc.recompute()
+    Gui.activeDocument().activeView().fitAll()

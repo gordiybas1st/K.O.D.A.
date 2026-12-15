@@ -17,6 +17,8 @@ Desktop.ini
 # Временные каталоги выгрузки и архивы
 .tools/
 .upload/
+.checks/
+node_modules/
 dist/
 
 # Секреты не добавлять в репозиторий
