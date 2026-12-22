@@ -1,15 +1,15 @@
 [
   {
     "path": "downloads/PROJECT_GUIDE.md",
-    "bytes": 12211
+    "bytes": 12204
   },
   {
     "path": "downloads/PROJECT_STATUS.md",
-    "bytes": 2618
+    "bytes": 2616
   },
   {
     "path": "downloads/NEXT_ACTIONS.md",
-    "bytes": 2379
+    "bytes": 2308
   },
   {
     "path": "downloads/ROADMAP.md",
@@ -21,35 +21,35 @@
   },
   {
     "path": "downloads/CHANGELOG.md",
-    "bytes": 7786
+    "bytes": 8597
   },
   {
     "path": "downloads/KODA_SPEC.md",
-    "bytes": 29510
+    "bytes": 29887
   },
   {
     "path": "downloads/docs/DOCUMENTATION_INDEX.md",
-    "bytes": 5923
+    "bytes": 6054
   },
   {
     "path": "downloads/docs/mini/FUNCTIONAL_SPEC.md",
-    "bytes": 7448
+    "bytes": 7515
   },
   {
     "path": "downloads/docs/mini/TECHNICAL_DESIGN.md",
-    "bytes": 13365
+    "bytes": 13494
   },
   {
     "path": "downloads/docs/mini/IMPLEMENTATION_PLAN.md",
-    "bytes": 9915
+    "bytes": 9692
   },
   {
     "path": "downloads/docs/mini/TEST_AND_ACCEPTANCE.md",
-    "bytes": 8176
+    "bytes": 8260
   },
   {
     "path": "downloads/docs/mini/RISKS_AND_OPEN_QUESTIONS.md",
-    "bytes": 7381
+    "bytes": 7367
   },
   {
     "path": "downloads/docs/education/LEARNING_PLAN.md",
@@ -61,7 +61,7 @@
   },
   {
     "path": "downloads/docs/engineering/DECISION_LOG.md",
-    "bytes": 5135
+    "bytes": 6654
   },
   {
     "path": "downloads/docs/engineering/REQUIREMENTS.md",
@@ -77,19 +77,27 @@
   },
   {
     "path": "downloads/docs/research/SOURCES.md",
-    "bytes": 3586
+    "bytes": 2789
   },
   {
-    "path": "downloads/procurement/KODA_MINI_BOM.csv",
-    "bytes": 11235
+    "path": "downloads/procurement/MINI_N8R2.csv",
+    "bytes": 23461
+  },
+  {
+    "path": "downloads/procurement/MINI_TOOLS.csv",
+    "bytes": 7235
+  },
+  {
+    "path": "downloads/docs/mini/N8R2.md",
+    "bytes": 11391
   },
   {
     "path": "downloads/procurement/KODA_MINI_PURCHASE_PLAN.md",
-    "bytes": 12043
+    "bytes": 2933
   },
   {
     "path": "downloads/procurement/BUDGET.md",
-    "bytes": 4061
+    "bytes": 3263
   },
   {
     "path": "downloads/hardware/BOM.csv",

@@ -1,21 +1,23 @@
 import csv
 import unittest
-from collections import Counter
-from scripts.mini_n8r2 import build, root
+from pathlib import Path
+
 
 class MiniEstimate(unittest.TestCase):
     def test_published_estimate(self):
-        rows = build()
-        with (root/"MINI_N8R2.csv").open(encoding="utf-8-sig") as file:
-            table = list(csv.reader(file, delimiter=";"))
-        self.assertEqual(table[1:], [list(map(str,r)) for r in rows])
-        self.assertEqual(len(set(r[0] for r in rows)),len(rows))
-        qty = Counter()
-        for code,stage,parent,name,q,unit,price,total,note,source in rows:
-            self.assertEqual(q*price,total)
-            self.assertNotIn(code,{"M-005","M-006","M-010"})
-            qty[code]=q
-        for ids in (("N-001","N-011","N-015"),("N-002","N-012","N-016"),
-                    ("N-014","N-018"),("M-001","M-007","M-011"),("M-008","M-019","M-020")):
-            self.assertEqual(sum(qty[k] for k in ids),12)
-        self.assertEqual(sum(r[7] for r in rows),21840)
+        root = Path(__file__).resolve().parents[1]
+        for name, count in (("MINI_N8R2.csv", 39), ("MINI_TOOLS.csv", 15)):
+            path = Path("procurement") / name
+            original = (root / path).read_bytes()
+            for site in ("app", "docs"):
+                self.assertEqual(original, (root / site / "downloads" / path).read_bytes())
+            with (root / path).open(encoding="utf-8-sig", newline="") as f:
+                rows = list(csv.DictReader(f, delimiter=";"))
+            self.assertEqual(len(rows), count)
+            if name == "MINI_N8R2.csv":
+                self.assertEqual(len({r["Наименование"] for r in rows}), count)
+                self.assertTrue(all(r["Комплектация"] and r["До оплаты"] for r in rows))
+                for part in ("MG996R", "Качалка", "Подшипник", "Ось Ø5", "Удлинитель"):
+                    matches = [r["Количество"] for r in rows if r["Наименование"].startswith(part)]
+                    self.assertEqual(matches, ["12"])
+                self.assertEqual(sum(int(r["Сумма ₽"]) for r in rows), 21840)

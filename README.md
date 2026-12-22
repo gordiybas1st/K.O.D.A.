@@ -1,8 +1,10 @@
-> **Mini N8R2** · [Прошивка, стенд и расчёт 21 840 ₽](docs/mini/N8R2.md). Смета 14 940 ₽ относится к прежней конфигурации. CALCULATED по MINI_N8R2.csv. Физическая приёмка — EXPERIMENT_REQUIRED.
+[Смета Mini](procurement/MINI_N8R2.csv) · [Инструменты](procurement/MINI_TOOLS.csv) · [Прошивка](firmware/mini/)
+
+> **Mini N8R2** · [Прошивка, стенд и расчёт 21 840 ₽](docs/mini/N8R2.md). CALCULATED по MINI_N8R2.csv. Физическая приёмка — EXPERIMENT_REQUIRED.
 
 # KODA • инженерный проект робота-компаньона
 
-**Текущий этап — выбор привода и подготовка одной испытательной лапы.** Начните с [главного паспорта проекта](PROJECT_GUIDE.md) и [карты документации](docs/DOCUMENTATION_INDEX.md). Для бюджетного стартового маршрута подготовлен полный [комплект KODA-mini](docs/mini/FUNCTIONAL_SPEC.md), [отдельный BOM](procurement/KODA_MINI_BOM.csv) и [план реализации](docs/mini/IMPLEMENTATION_PLAN.md). Полная версия сохранена как цель развития.
+**Текущий этап — выбор привода и подготовка одной испытательной лапы.** Начните с [главного паспорта проекта](PROJECT_GUIDE.md) и [карты документации](docs/DOCUMENTATION_INDEX.md). Для бюджетного стартового маршрута подготовлен полный [комплект KODA-mini](docs/mini/FUNCTIONAL_SPEC.md), [отдельный BOM](procurement/MINI_N8R2.csv) и [план реализации](docs/mini/IMPLEMENTATION_PLAN.md). Полная версия сохранена как цель развития.
 
 ## Сайт проекта
 

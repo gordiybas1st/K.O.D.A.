@@ -21,11 +21,7 @@
 |qwen|[Qwen2.5-3B-Instruct, лицензия весов](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE)|
 |piper|[Piper, лицензии движка и голосов](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md)|
 |asr|[whisper.cpp, локальный вывод](https://github.com/ggml-org/whisper.cpp)|
-|mini-mg|[Amperkot MG996R 180°, ориентир 320 ₽ и паспортные параметры карточки](https://amperkot.ru/spb/catalog/servoprivod_mg996r_180_gradusov-23869540.html)|
-|mini-pca|[Amperkot PCA9685, ориентир 365 ₽](https://amperkot.ru/spb/catalog/shim_kontroller_s_i2c_dlya_servoprivodov__plata_kontrollera_pwm_pca9685-24271675.html)|
-|mini-lipo|[Amperkot LiPo 3S 2200 мА·ч, ориентир 1 633 ₽](https://amperkot.ru/products/lipo_akkumulyator_3s_111v_lion_power_2200mah_30c_xt60/25143520.html)|
-|mini-b3|[Wildberries B3 2S/3S, ориентир 739 ₽](https://www.wildberries.ru/catalog/816343074/detail.aspx)|
-|mini-petg|[УльтраРобокс PETG 950 г–1 кг, ориентир 1 100 ₽](https://www.ultrarobox.ru/category/materialy/petg-plastik/belyy/)|
-|mini-ds|[Taggsm DS3218, ориентир 1 250 ₽](https://taggsm.ru/index.php?route=product/product&path=11000013_13000124_13000130&product_id=125149)|
 
-Закупка СПб, проверка карточек 13.12.2026. Ссылки на Tiankongrc, WeAct, PCA9685, PETG, GY-521, GNB, B3R и условия получения приведены в [корзинах M1–M4](../../procurement/KODA_MINI_PURCHASE_PLAN.md). Цена в карточке не подтверждает наличие на дату будущей покупки.
+Ссылки на товары и условия подбора находятся в [смете Mini](../../procurement/MINI_N8R2.csv).
+
+[ESP32-S3 N8R2](https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf) · [PCA9685 и OE](https://learn.adafruit.com/16-channel-pwm-servo-driver/pinouts) · [MG996R, арт. 39177178](https://amperkot.ru/spb/catalog/servoprivod_mg996r_tiankongrc_180-39177178.html) · [Подшипник 625-2Z](https://www.skf.com/uk/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-625-2Z)

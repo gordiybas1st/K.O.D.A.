@@ -43,34 +43,22 @@ def check():
     assert len(joints) == 12 and joints == {a.attrib["joint"] for a in xml.findall(".//actuator/position")}
     assert len(records("simulation/mujoco/metrics.csv")) == 11
     print(f"{len(bom)} BOM, {len(fmea)} FMEA, 12 joints, 11 scenarios; budgets and links OK")
-    mini = records("procurement/KODA_MINI_BOM.csv")
     import json
     from collections import Counter
-    assert len({r["ID"] for r in mini}) == len(mini)
-    stages = Counter()
-    quantities = Counter()
-    goods = delivery = 0
-    for row in mini:
-        quantity = int(row["Количество"])+int(row["Запас"])
-        value = quantity*int(row["Ориентир цены ₽"])
-        assert value == int(row["Сумма по ориентиру ₽"]), row["ID"]
-        stages[row["Этап первого применения"]] += value
-        quantities[row["MPN или исходный кандидат"]] += quantity
-        if row["Категория"] == "Доставка":
-            delivery += value
-        else:
-            goods += value
-    assert quantities["MG996R 180°, арт. 39177178"] == quantities["625ZZ"] == 12
+    with (ROOT/"procurement/MINI_N8R2.csv").open(encoding="utf-8-sig",newline="") as src:
+        mini = list(csv.DictReader(src, delimiter=";"))
+    assert [int(r["№"]) for r in mini] == list(range(1,40))
+    amounts = Counter()
+    for r in mini:
+        total = int(r["Сумма ₽"])
+        assert total == int(r["Количество"])*int(r["Цена за ед. ₽"]), r["Наименование"]
+        amounts[r["Категория"].capitalize()] += total
     budget = json.loads((ROOT/"app/src/data/site.json").read_text(encoding="utf8"))["budget"]
-    cumulative = 0
-    assert set(stages) == {s["stage"] for s in budget["purchases"]}
-    for item in budget["purchases"]:
-        cumulative += stages[item["stage"]]
-        assert item["amount"] == stages[item["stage"]] and item["cumulative"] == cumulative
-    assert goods == 14590 and delivery == 350
-    assert cumulative == goods+delivery == budget["base"] <= budget["limit"]
-    assert goods - 400 - 150 + 900 == 14940
-    print(f"Mini BOM: {goods} goods + {delivery} logistics = {cumulative} RUB")
+    assert amounts == {c["name"]:c["amount"] for c in budget["categories"]}
+    assert sum(amounts.values()) == budget["base"] == 21840
+    assert amounts["Доставка"] == 350
+    assert sum(r["Условие"]=="Стоп" for r in mini)==14
+    print("Mini N8R2: 39 items, 21490 + 350 = 21840 RUB")
 
 
 if __name__ == "__main__":

@@ -67,15 +67,6 @@ function renderBudget(data) {
     </div>
   `).join("");
 
-  $("#purchase-rows").innerHTML = data.purchases.map((purchase) => `
-    <tr>
-      <td data-label="Этап">${escapeHTML(purchase.stage)}</td>
-      <td data-label="Что покупается">${escapeHTML(purchase.title)}</td>
-      <td data-label="Сумма">${money.format(purchase.amount)} ₽</td>
-      <td data-label="Накопленно">${money.format(purchase.cumulative)} ₽</td>
-      <td data-label="Разрешение">${escapeHTML(purchase.gate)}</td>
-    </tr>
-  `).join("");
 }
 
 function renderTimeline(phases) {
@@ -173,7 +164,6 @@ function setupDocuments(documents, manifest) {
 function showLoadError(error) {
   const message = "Не удалось загрузить данные. Обновите страницу или откройте документы в папке downloads/.";
   $("#timeline").innerHTML = `<p class="loading">${message}</p>`;
-  $("#purchase-rows").innerHTML = `<tr><td colspan="5">${message}</td></tr>`;
   $("#document-grid").innerHTML = `<p class="loading">${message}</p>`;
   $("#document-count").textContent = "Данные недоступны";
   $("#learning-grid").innerHTML = `<p class="loading">${message}</p>`;

@@ -20,14 +20,12 @@ for (const resource of localResources) await access(path.resolve(app, resource))
 for (const document of site.documents) await access(path.resolve(app, document.file));
 
 const { budget } = site;
-assert(budget.base === 14940, "Изменилась базовая смета");
+assert(budget.base === 21840, "Изменилась базовая смета");
 assert(budget.base - budget.categories.reduce((sum, item) => sum + item.amount, 0) === 0, "Категории не сходятся с итогом");
-assert(budget.purchases.at(-1).cumulative === budget.base, "Этапы не сходятся с итогом");
-assert(budget.firstPurchase === 4207 && budget.purchases[0].amount === 4207, "M1 не равен 4 207 ₽");
-assert(budget.limit - budget.base === 60, "Остаток не равен 60 ₽");
-assert(budget.base + budget.servoCount * (600 - budget.baseServoPrice) === 18300, "Сценарий 600 ₽ не равен 18 300 ₽");
+assert(budget.base - budget.limit === 6840, "Проверить превышение лимита Mini");
+assert(budget.base + budget.servoCount * (600 - budget.baseServoPrice) === 25200, "Сценарий 600 ₽ не равен 25 200 ₽");
 assert(site.phases.length === 8, "Должно быть 8 этапов M0–M7");
-assert(site.documents.length === 18, "В каталоге должно быть 18 документов");
+assert(site.documents.length === 20, "В каталоге должно быть 20 документов");
 
 for (const relative of ["index.html", "src/main.js", "src/styles.css", "src/data/site.json", "assets/koda_visual.png"]) {
   const [source, published] = await Promise.all([

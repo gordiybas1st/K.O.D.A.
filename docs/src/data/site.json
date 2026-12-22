@@ -1,68 +1,37 @@
 {
   "budget": {
-    "base": 14940,
+    "base": 21840,
     "limit": 15000,
     "servoCount": 12,
     "baseServoPrice": 320,
     "maxServoPrice": 600,
-    "firstPurchase": 4207,
-    "purchases": [
-      {
-        "stage": "M1",
-        "title": "Один привод и стенд",
-        "amount": 4207,
-        "cumulative": 4207,
-        "gate": "Инвентаризация M0 и точная ревизия платы"
-      },
-      {
-        "stage": "M2",
-        "title": "Достроить одну лапу",
-        "amount": 1984,
-        "cumulative": 6191,
-        "gate": "После измерений одной оси M-T01…03"
-      },
-      {
-        "stage": "M3",
-        "title": "Ещё три лапы и образец DC-DC",
-        "amount": 3818,
-        "cumulative": 10009,
-        "gate": "После приёмки лапы M-T04"
-      },
-      {
-        "stage": "M4",
-        "title": "Батарея, защита, глаза и свет",
-        "amount": 4931,
-        "cumulative": 14940,
-        "gate": "После проверки DC-DC M-T05 и выбора защиты"
-      }
-    ],
     "categories": [
       {
-        "name": "12 × MG996R",
-        "amount": 3840
+        "name": "Приводы и механика",
+        "amount": 6714
       },
       {
-        "name": "Батарея, зарядка и защита ячеек",
-        "amount": 4081
+        "name": "Электроника и индикация",
+        "amount": 2428
       },
       {
-        "name": "Механика, PETG и подшипники",
-        "amount": 2984
+        "name": "Корпус и крепёж",
+        "amount": 2160
       },
       {
-        "name": "Контроллер, PWM, IMU и экран",
-        "amount": 2035
+        "name": "Питание и зарядка",
+        "amount": 5423
       },
       {
-        "name": "Преобразователи и разрыв питания",
-        "amount": 1350
+        "name": "Защита и управление питанием",
+        "amount": 3550
       },
       {
-        "name": "Свет и накладки стоп",
-        "amount": 300
+        "name": "Проводка и монтаж",
+        "amount": 1215
       },
       {
-        "name": "Логистика СПб → Великий Новгород",
+        "name": "Доставка",
         "amount": 350
       }
     ]
@@ -255,15 +224,15 @@
       "title": "Смета mini · CSV",
       "category": "Закупки",
       "format": "CSV",
-      "file": "downloads/procurement/KODA_MINI_BOM.csv",
-      "description": "21 товарная строка и 4 лимита доставки, количество, цены, этапы и условия проверки."
+      "file": "downloads/procurement/MINI_N8R2.csv",
+      "description": "39 позиций с доставкой, комплектностью, ссылками и условиями выбора."
     },
     {
-      "title": "Поэтапный план закупок",
+      "title": "Единая закупка Mini",
       "category": "Закупки",
       "format": "MD",
       "file": "downloads/procurement/KODA_MINI_PURCHASE_PLAN.md",
-      "description": "M1–M4, инвентаризация, точный первый заказ и запреты."
+      "description": "Состав корзины и ограничения перед оплатой."
     },
     {
       "title": "Сценарии бюджета",
@@ -313,6 +282,20 @@
       "format": "MD",
       "file": "downloads/CHANGELOG.md",
       "description": "История инженерных ревизий и комплекта документации."
+    },
+    {
+      "title": "Инструменты Mini",
+      "category": "Закупки",
+      "format": "CSV",
+      "file": "downloads/procurement/MINI_TOOLS.csv",
+      "description": "Минимум для сборки и доступ к стенду."
+    },
+    {
+      "title": "Mini N8R2",
+      "category": "Закупки",
+      "format": "MD",
+      "file": "downloads/docs/mini/N8R2.md",
+      "description": "Настройка прошивки, карта выводов и проверка приводов."
     }
   ]
 }

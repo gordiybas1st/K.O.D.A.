@@ -29,8 +29,9 @@
 |Испытания|[Программа и приёмка](mini/TEST_AND_ACCEPTANCE.md)|
 |Риски и неизвестное|[Риски и открытые вопросы](mini/RISKS_AND_OPEN_QUESTIONS.md)|
 |Смета|[Сценарии бюджета](../procurement/BUDGET.md)|
-|Машиночитаемая смета|[BOM mini CSV](../procurement/KODA_MINI_BOM.csv)|
-|Закупки|[Поэтапный план закупок](../procurement/KODA_MINI_PURCHASE_PLAN.md)|
+|Обновление Mini|[Прошивка N8R2](mini/N8R2.md) · [Инструменты](../procurement/MINI_TOOLS.csv)|
+|Машиночитаемая смета|[BOM mini CSV](../procurement/MINI_N8R2.csv)|
+|Закупки|[Единая спецификация закупки](../procurement/KODA_MINI_PURCHASE_PLAN.md)|
 |Обучение|[Программа для двух участников](education/LEARNING_PLAN.md)|
 |Безопасность|[Общие условия допуска](safety/SAFETY.md)|
 
