@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f6f5">
-  <meta name="description" content="KODA — открытая инженерная документация учебного четвероногого робота: возможности, смета 21 840 ₽, этапы, обучение и испытания.">
+  <meta name="description" content="KODA — открытая инженерная документация учебного четвероногого робота: возможности, смета 14 068 ₽, этапы, обучение и испытания.">
   <title>KODA — от одной сервы до четвероногого робота</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,7 +43,7 @@
           <p class="hero-lead">Учебный четвероногий робот, который мы проектируем вдвоём. Без обещаний «из коробки»: с расчётами, испытаниями и понятным маршрутом сборки.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#roadmap">Смотреть маршрут <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-            <a class="text-link" href="#budget">Смета Mini N8R2 <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#budget">Смета KODA-Compact <span aria-hidden="true">↓</span></a>
           </div>
           <p class="hero-caption"><span>12 осей</span><span>4 лапы</span><span>2 профиля</span><span>1 команда</span></p>
         </div>
@@ -56,7 +56,7 @@
         </figure>
       </div>
       <div class="container metrics" aria-label="Ключевые параметры проекта">
-        <div class="metric"><strong>21 840 <small>₽</small></strong><span>ориентир сметы mini</span></div>
+        <div class="metric"><strong>14 068 <small>₽</small></strong><span>ориентир сметы mini</span></div>
         <div class="metric"><strong>160–280 <small>ч</small></strong><span>трудоёмкость на двоих</span></div>
         <div class="metric"><strong>4–6 <small>мес.</small></strong><span>оценка при 8–10 ч/нед.</span></div>
         <div class="metric"><strong>0</strong><span>закуплено и испытано</span></div>
@@ -75,11 +75,11 @@
             <h3>Робот, который учит основам</h3>
             <p>Четыре лапы, двенадцать независимых осей, медленная статическая походка и экранная мордочка.</p>
             <dl class="spec-list">
-              <div><dt>Приводы</dt><dd>12 рабочих MG996R</dd></div>
+              <div><dt>Приводы</dt><dd>12 рабочих MG90S + 2 запасных</dd></div>
               <div><dt>Контроллер</dt><dd>1 × ESP32-S3 + PCA9685</dd></div>
               <div><dt>Обратная связь</dt><dd>MPU6050, напряжение, журнал</dd></div>
               <div><dt>Движение</dt><dd>Позы, перенос веса, статические шаги</dd></div>
-              <div><dt>Бюджет</dt><dd><strong>21 840 ₽</strong> · ASSUMPTION</dd></div>
+              <div><dt>Бюджет</dt><dd><strong>14 068 ₽</strong> · ASSUMPTION</dd></div>
             </dl>
             <a class="text-link" href="#capabilities">Что должно получиться <span aria-hidden="true">→</span></a>
           </article>
@@ -136,7 +136,7 @@
         </div>
         <div class="calculation-strip">
           <div><span class="mono-label">CALCULATED · не тепловой допуск</span><h3>Почему масса и плечо важнее скорости</h3></div>
-          <div class="calculation"><span>Момент колена при массе 1,5 кг</span><strong>0,574 Н·м <small>при 40 мм</small></strong><strong>0,717 Н·м <small>при 50 мм</small></strong></div>
+          <div class="calculation"><span>Сценарий 600 г, две опоры</span><strong>0,115 Н·м <small>при 20 мм</small></strong><strong>0,172 Н·м <small>при 30 мм</small></strong></div>
           <p>Момент блокировки не равен длительному моменту. Даже эти значения требуют нагрузочной и тепловой пробы конкретной сервы.</p>
         </div>
       </div>
@@ -156,33 +156,33 @@
     <section class="section section-tinted" id="budget" aria-labelledby="budget-title">
       <div class="container">
         <div class="section-heading split-heading">
-          <div><p class="eyebrow">Смета KODA-mini · ASSUMPTION</p><h2 id="budget-title">Mini N8R2<br>39 позиций с доставкой</h2></div>
-          <p>Товары — 21 490 ₽. Доставка — 350 ₽. Инструменты и доступ к стенду считаются отдельно.</p>
+          <div><p class="eyebrow">Смета KODA-mini · ASSUMPTION</p><h2 id="budget-title">KODA-Compact<br>22 позиции с доставкой</h2></div>
+          <p>Робот — 12 868 ₽. Монтаж — 550 ₽. Доставка — 650 ₽. Нужен бесплатный доступ к приборам и принтеру.</p>
         </div>
         <div class="budget-board">
           <div class="budget-summary">
             <span class="mono-label">Текущий сценарий</span>
-            <div class="budget-total"><output id="budget-total" for="servo-price">21 840 ₽</output><span id="budget-state" class="tag tag-accent">лимит превышен</span></div>
-            <p id="budget-remaining">Превышение лимита: 6 840 ₽</p>
-            <div class="budget-progress" role="progressbar" aria-label="Доля бюджета" aria-valuemin="0" aria-valuemax="15000" aria-valuenow="15000" id="budget-progress"><span id="budget-progress-fill"></span></div>
+            <div class="budget-total"><output id="budget-total" for="servo-price">14 068 ₽</output><span id="budget-state" class="tag tag-accent">в пределах 15 000 ₽</span></div>
+            <p id="budget-remaining">Остаток до лимита: 932 ₽</p>
+            <div class="budget-progress" role="progressbar" aria-label="Доля бюджета" aria-valuemin="0" aria-valuemax="15000" aria-valuenow="14068" id="budget-progress"><span id="budget-progress-fill"></span></div>
             <div class="range-labels"><span>0 ₽</span><span>15 000 ₽</span></div>
             <div class="servo-control">
-              <div><label for="servo-price">Цена одного MG996R</label><output id="servo-price-output" for="servo-price">320 ₽</output></div>
-              <input id="servo-price" type="range" min="320" max="600" step="10" value="320" aria-describedby="servo-help">
-              <div class="range-labels"><span>320 ₽</span><span>600 ₽</span></div>
-              <p id="servo-help">Пересчитываем все 12 приводов. При 600 ₽ итог — 25 200 ₽.</p>
+              <div><label for="servo-price">Цена одного MG90S</label><output id="servo-price-output" for="servo-price">250 ₽</output></div>
+              <input id="servo-price" type="range" min="250" max="600" step="10" value="250" aria-describedby="servo-help">
+              <div class="range-labels"><span>250 ₽</span><span>600 ₽</span></div>
+              <p id="servo-help">Пересчитываем 14 приводов с запасными. При 600 ₽ итог — 18 968 ₽.</p>
             </div>
           </div>
           <div class="budget-breakdown">
             <div class="breakdown-head"><h3>Куда уходят деньги</h3><span>базовый сценарий</span></div>
             <div id="budget-categories" class="budget-categories"></div>
-            <p class="budget-note">У 14 позиций есть ограничения до оплаты. Сверьте комплектность, измерьте нагрузку и проверьте защиту.</p>
+            <p class="budget-note">Сначала одна MG90S. Камера и замены экрана исключены. Сверьте комплектность, измерьте нагрузку и проверьте защиту.</p>
           </div>
         </div>
         <div class="budget-downloads">
-          <a class="text-link" href="./downloads/procurement/MINI_TOOLS.csv" download>Инструменты · CSV ↓</a>
-          <a class="button button-secondary" href="./downloads/procurement/MINI_N8R2.csv" download>Скачать BOM · CSV <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a>
-          <a class="text-link" href="./downloads/procurement/KODA_MINI_PURCHASE_PLAN.md" download>Условия закупки <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="./downloads/procurement/COMPACT_TOOLS.csv" download>Инструменты · CSV ↓</a>
+          <a class="button button-secondary" href="./downloads/procurement/COMPACT.csv" download>Скачать BOM · CSV <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a>
+          <a class="text-link" href="./downloads/docs/mini/COMPACT.md" download>Условия закупки <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
@@ -198,12 +198,12 @@
           <div class="arch-arrow" aria-hidden="true">↓</div>
           <div class="arch-node arch-core"><span>ESP32-S3</span><strong>Motion · Safety · Gateway</strong><small>Конечный автомат и локальная защита</small></div>
           <div class="arch-branches">
-            <div class="arch-branch"><div class="arch-arrow" aria-hidden="true">↓</div><div class="arch-node"><span>I²C</span><strong>PCA9685</strong><small>12 каналов PWM</small></div><div class="arch-arrow" aria-hidden="true">↓</div><div class="arch-node arch-power"><span>ОТДЕЛЬНЫЕ 6 В</span><strong>12 × MG996R</strong><small>Силовая разводка, не дорожки PCA</small></div></div>
-            <div class="arch-branch"><div class="arch-arrow" aria-hidden="true">↓</div><div class="arch-node"><span>ДАТЧИКИ И ИНДИКАЦИЯ</span><strong>MPU6050 · TFT · свет</strong><small>Наклон, глаза и состояния</small></div><div class="arch-arrow" aria-hidden="true">↓</div><div class="arch-node arch-safe"><span>НЕЗАВИСИМАЯ ЗАЩИТА</span><strong>Предохранитель · E-stop</strong><small>Контроль ячеек и отсечка</small></div></div>
+            <div class="arch-branch"><div class="arch-arrow" aria-hidden="true">↓</div><div class="arch-node"><span>I²C</span><strong>PCA9685</strong><small>12 каналов PWM</small></div><div class="arch-arrow" aria-hidden="true">↓</div><div class="arch-node arch-power"><span>ОТДЕЛЬНЫЙ DC-DC</span><strong>12 × MG90S</strong><small>Силовая разводка, не дорожки PCA</small></div></div>
+            <div class="arch-branch"><div class="arch-arrow" aria-hidden="true">↓</div><div class="arch-node"><span>ДАТЧИКИ И ИНДИКАЦИЯ</span><strong>MPU6050 · OLED · свет</strong><small>Наклон, глаза и состояния</small></div><div class="arch-arrow" aria-hidden="true">↓</div><div class="arch-node arch-safe"><span>НЕЗАВИСИМАЯ ЗАЩИТА</span><strong>Предохранитель · E-stop</strong><small>Контроль ячеек и отсечка</small></div></div>
           </div>
         </div>
         <div class="engineering-rules">
-          <div><span>01</span><p><strong>3S ≠ питание серв</strong>До 12,6 В снижается проверенным DC-DC до 6 В; логика получает отдельные 5 В.</p></div>
+          <div><span>01</span><p><strong>Защищённый пакет 2S</strong>Два преобразователя. Напряжение серв по паспорту, логика получает отдельные 5 В.</p></div>
           <div><span>02</span><p><strong>Motion важнее медиа</strong>Экран и Wi-Fi не должны нарушать цикл управления и защиты.</p></div>
           <div><span>03</span><p><strong>Остановка независима</strong>Физический разрыв приводной ветви должен работать независимо от прошивки. Требуется проверка.</p></div>
         </div>
@@ -248,12 +248,12 @@
 
     <section class="section section-tinted" id="safety" aria-labelledby="safety-title">
       <div class="container safety-layout">
-        <div class="safety-intro"><p class="eyebrow">Границы готовности</p><h2 id="safety-title">Сейчас это проект.<br>Не готовый робот.</h2><p>Наличие расчёта, модели или функции в прошивке не означает разрешение использовать её на полу.</p><a class="text-link" href="./downloads/docs/mini/TEST_AND_ACCEPTANCE.md" download>Скачать программу испытаний <span aria-hidden="true">↓</span></a></div>
+        <div class="safety-intro"><p class="eyebrow">Границы готовности</p><h2 id="safety-title">Сейчас это проект.<br>Не готовый робот.</h2><p>Наличие расчёта, модели или функции в прошивке не означает разрешение использовать её на полу.</p><a class="text-link" href="./downloads/docs/mini/TEST_AND_ACCEPTANCE.md" download>Архивная программа испытаний <span aria-hidden="true">↓</span></a></div>
         <div class="risk-list">
-          <article><span class="risk-id">MR-01</span><div><h3>Длительный момент MG996R</h3><p>Может оказаться ниже требуемого. Проверить ток, нагрев и удержание позы до серии.</p></div><span class="tag">EXPERIMENT_REQUIRED</span></article>
-          <article><span class="risk-id">MR-02</span><div><h3>Масса выше 1,5 кг</h3><p>Увеличит момент и риск падения. Взвешивать модули до заказа оставшихся приводов.</p></div><span class="tag">BLOCKED</span></article>
+          <article><span class="risk-id">MR-01</span><div><h3>Длительный момент MG90S</h3><p>Может оказаться ниже требуемого. Проверить ток, нагрев и удержание позы до серии.</p></div><span class="tag">EXPERIMENT_REQUIRED</span></article>
+          <article><span class="risk-id">MR-02</span><div><h3>Масса выше 700 г</h3><p>Увеличит момент и риск падения. Взвешивать модули до заказа оставшихся приводов.</p></div><span class="tag">BLOCKED</span></article>
           <article><span class="risk-id">MR-04 / 05</span><div><h3>Просадки и нагрев питания</h3><p>Отдельные преобразователи не гарантируют результат: нужны нагрузочные пробы.</p></div><span class="tag">BLOCKED</span></article>
-          <article><span class="risk-id">MR-10 / 11</span><div><h3>Ранняя серия и рост цен</h3><p>Смета превышает лимит на 6840 ₽. Проверять корзину с доставкой перед оплатой.</p></div><span class="tag">Действует</span></article>
+          <article><span class="risk-id">MR-10 / 11</span><div><h3>Ранняя серия и рост цен</h3><p>Плановый остаток 932 ₽. Проверять корзину с доставкой перед оплатой.</p></div><span class="tag">Действует</span></article>
         </div>
       </div>
       <div class="container status-legend" aria-label="Статусы проектных данных">
@@ -272,18 +272,18 @@
         </div>
         <ol class="start-list">
           <li><span>01</span><div><h3>Проверить инструменты</h3><p>Мультиметр, паяльник, принтер, штангенциркуль, весы; подтвердить заём лабораторного источника и осциллографа.</p></div><small>Оба</small></li>
-          <li><span>02</span><div><h3>Выбрать конкретный MG996R 180°</h3><p>Сохранить паспорт, карточку, чертёж, тип шлица и маркировку. Вариант 360° не подходит.</p></div><small>Участник 2</small></li>
+          <li><span>02</span><div><h3>Выбрать конкретный MG90S 180°</h3><p>Сохранить паспорт, карточку, чертёж, тип шлица и маркировку. Вариант 360° не подходит.</p></div><small>Участник 2</small></li>
           <li><span>03</span><div><h3>Подготовить протоколы и прошивку</h3><p>Формы M-T00…M-T03; нулевые пределы PWM остаются заблокированными до обмера.</p></div><small>Участник 1</small></li>
-          <li><span>04</span><div><h3>Сверить единую корзину</h3><p>Проверить строки «Стоп». Не подтверждать партию приводов до испытаний одной лапы.</p></div><small>Оба</small></li>
+          <li><span>04</span><div><h3>Сверить единую корзину</h3><p>Проверить строки BLOCKED. Не подтверждать партию приводов до испытаний одной лапы.</p></div><small>Оба</small></li>
         </ol>
-        <div class="start-actions"><a class="button button-primary" href="./downloads/NEXT_ACTIONS.md" download>Скачать чек-лист действий <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a><a class="text-link" href="./downloads/docs/mini/IMPLEMENTATION_PLAN.md" download>Полный план M0–M7 <span aria-hidden="true">↓</span></a></div>
+        <div class="start-actions"><a class="button button-primary" href="./downloads/docs/mini/COMPACT.md" download>Скачать чек-лист действий <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a><a class="text-link" href="./downloads/docs/mini/IMPLEMENTATION_PLAN.md" download>Архив M0–M7 <span aria-hidden="true">↓</span></a></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-main"><div><a class="brand footer-brand" href="#top"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 8h8v10L25 8h9L22 19l12 13h-9L15 21v11H7z" fill="currentColor"/></svg><span>KODA</span></a><p>Инженерный маршрут от идеи<br>до воспроизводимого робота.</p></div><div class="footer-links"><span>Проект</span><a href="#versions">Два профиля</a><a href="#capabilities">Возможности</a><a href="#architecture">Архитектура</a></div><div class="footer-links"><span>Практика</span><a href="#budget">Смета и закупки</a><a href="#learning">Обучение</a><a href="#safety">Риски и испытания</a></div><div class="footer-links"><span>Исходники</span><a href="./downloads/PROJECT_GUIDE.md" download>Главный паспорт</a><a href="./downloads/docs/DOCUMENTATION_INDEX.md" download>Карта документации</a><a href="./downloads/CHANGELOG.md" download>Журнал изменений</a></div></div>
-    <div class="container footer-bottom"><span>Mini · N8R2</span><span>Ничего не закуплено · физических испытаний не было</span><a href="#top">Наверх ↑</a></div>
+    <div class="container footer-bottom"><span>KODA-Compact</span><span>Ничего не закуплено · физических испытаний не было</span><a href="#top">Наверх ↑</a></div>
   </footer>
   <noscript><div class="noscript">Для интерактивной сметы, этапов и поиска документов включите JavaScript. Основное содержание доступно без него.</div></noscript>
 </body>

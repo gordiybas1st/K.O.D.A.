@@ -1,0 +1,20 @@
+Параметр;Значение;Ед.;Источник;Раздел;Статус;Узел;Расчёт;CAD;Лист;Проверка
+Геометрия;35/85/95;мм;calculations/model.py;Leg;ASSUMPTION;FL;FK IK;A B C;04;центры
+Радиус;13;мм;mechanical/cad/front_left.py;FOOT_R;ASSUMPTION;C;высота;L18;04;под нагрузкой
+Поза;0/25/50;град;calculations/mechanical/front_left.py;Q;ASSUMPTION;FL;Якобиан;O A B;04;нейтраль
+Диапазоны;-30…30 / -65…65 / 10…125;град;calculations/model.py;limits;EXPERIMENT_REQUIRED;FL;IK;O A B;04;границы на стенде
+Привод;40,9×20×42,7 / 55;мм / г;procurement/MINI_N8R2.csv;N01 и FL_CALCULATIONS.md;EXPERIMENT_REQUIRED;N01;масса;L01 L05 L11;03;карта A–P
+Ток и блокировка;0,17…1,20 / 1,079 при 6 В;А / Нм;mechanical/drawings/FL_CALCULATIONS.md;Масса;EXPERIMENT_REQUIRED;N01;моменты;L11;07;проверить рабочий режим
+Уши D E F G H;54,9 / 47,9 / 13 / 10 / 3,8;мм;mechanical/cad/fl_r02.py;motor;ASSUMPTION;N01;сборка;L01 L05 L11;03;штангенциркуль
+Крышки / ухо / уступ до лица;3 и 5 / 3 / 6,5;мм;mechanical/cad/fl_r02.py;motor;ASSUMPTION;N01;сборка;L05;03;обмер
+Вал и диск;Ø6 условно / Ø20×3 / пара Ø2,4 шаг 14;мм;mechanical/cad/fl_r02.py;horn;ASSUMPTION;N02;срез;L10 L16;06–07;шлиц и резьба TBD
+Вывод / колодка;16 / 8×7,6×3;мм;mechanical/cad/fl_r02.py;motor;ASSUMPTION;N05;ввод;L05;03;изгиб и полярность
+Паз и площадки;5,5 / 6×18×27,5;мм;mechanical/cad/fl_r02.py;seats;ASSUMPTION;A B;ввод;L03 L06;06–07;купон
+Гнездо;Ø16×5 под Ø5;мм;procurement/MINI_N8R2.csv;N03;EXPERIMENT_REQUIRED;625ZZ;смятие;L04 L08 L14;05–07;натяг и стопор
+Пальцы Ø5 длина;13 / 11 / 19;мм;mechanical/cad/fl_r02.py;geometry;ASSUMPTION;N04;изгиб;L02 L09 L15;05–07;буртики TBD
+Ось стопы;Ø8×74;мм;mechanical/cad/fl_r02.py;geometry;BLOCKED;C;изгиб;L17;04;N04 только Ø5
+Щёки;23×5 R11,5 паз 11×52 или 62;мм;mechanical/cad/front_left.py;cheek;ASSUMPTION;N14;масса;L06 L07 L12 L13;04;печать образца
+Стяжки;стойка Ø5,4 отверстие Ø2,4 длина 48/64 шаг 17;мм;mechanical/cad/fl_r02.py;geometry;ASSUMPTION;F5;жёсткость;L06 L12;02;испытание на раскол
+Масса / динамика / запас;1,5 / 1,3 / 1,5;кг / 1 / 1;calculations/mechanical/front_left.py;DESIGN;ASSUMPTION;FL;реакция;C;04;весы и динамометр
+Оценка FL;306,81;г;calculations/mechanical/FL_mass.csv;L01–F5;CALCULATED;FL;FL_loads.csv;FL_R02;01;взвесить
+Пик;1,094;Нм;calculations/mechanical/FL_loads.csv;-20 +20;CALCULATED;B;JᵀF;L11;07;проверить длительный режим

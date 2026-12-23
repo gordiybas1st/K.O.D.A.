@@ -1,38 +1,38 @@
 {
   "budget": {
-    "base": 21840,
+    "base": 14068,
     "limit": 15000,
-    "servoCount": 12,
-    "baseServoPrice": 320,
+    "servoCount": 14,
+    "baseServoPrice": 250,
     "maxServoPrice": 600,
     "categories": [
       {
-        "name": "Приводы и механика",
-        "amount": 6714
+        "name": "Приводы с запасными",
+        "amount": 3500
       },
       {
-        "name": "Электроника и индикация",
-        "amount": 2428
+        "name": "Логика и лицо",
+        "amount": 2018
       },
       {
-        "name": "Корпус и крепёж",
-        "amount": 2160
+        "name": "Питание и защита",
+        "amount": 4750
       },
       {
-        "name": "Питание и зарядка",
-        "amount": 5423
+        "name": "Соединения",
+        "amount": 1000
       },
       {
-        "name": "Защита и управление питанием",
-        "amount": 3550
+        "name": "Механика и печать",
+        "amount": 1600
       },
       {
-        "name": "Проводка и монтаж",
-        "amount": 1215
+        "name": "Монтаж",
+        "amount": 550
       },
       {
         "name": "Доставка",
-        "amount": 350
+        "amount": 650
       }
     ]
   },
@@ -82,7 +82,7 @@
       "title": "Автономное питание",
       "hours": "16–28 ч",
       "owner": "Участник 2 ведёт",
-      "text": "DC-DC, LiPo, защита ячеек, LOW_BATTERY и журнал.",
+      "text": "DC-DC, 2S Li-ion, защита ячеек, LOW_BATTERY и журнал.",
       "output": "Защита проверена на имитаторе; измерены энергия, время и нагрев."
     },
     {
@@ -90,7 +90,7 @@
       "title": "Лицо и связь",
       "hours": "16–28 ч",
       "owner": "Участник 1 ведёт",
-      "text": "TFT, свет, Wi-Fi и телеметрия без блокировки контура движения.",
+      "text": "OLED, свет, Wi-Fi и телеметрия без блокировки контура движения.",
       "output": "10/10 остановок; медиа не вызывают пропусков Motion."
     },
     {
@@ -151,7 +151,7 @@
         "text": "Buck-преобразователи, КПД, длительный ток, отдельные ветви серв и электроники."
       },
       {
-        "title": "LiPo и аппаратная защита",
+        "title": "2S Li-ion и аппаратная защита",
         "text": "Балансировка, C-рейтинг, поячеечный контроль, предохранитель и физический E-stop."
       }
     ]
@@ -186,56 +186,56 @@
       "description": "Подтверждённые результаты, блокировки и границы готовности."
     },
     {
-      "title": "Функциональная спецификация",
+      "title": "Архив · Функциональная спецификация",
       "category": "KODA-mini",
       "format": "MD",
       "file": "downloads/docs/mini/FUNCTIONAL_SPEC.md",
       "description": "20 проектных функций, критерии приёмки и исключения."
     },
     {
-      "title": "Технический проект",
+      "title": "Архив · Технический проект",
       "category": "KODA-mini",
       "format": "MD",
       "file": "downloads/docs/mini/TECHNICAL_DESIGN.md",
       "description": "Механика, электроника, питание, архитектура и расчёты."
     },
     {
-      "title": "План реализации",
+      "title": "Архив · План реализации",
       "category": "KODA-mini",
       "format": "MD",
       "file": "downloads/docs/mini/IMPLEMENTATION_PLAN.md",
       "description": "M0–M7, ответственность, часы, выходы и правила остановки."
     },
     {
-      "title": "Программа испытаний",
+      "title": "Архив · Программа испытаний",
       "category": "KODA-mini",
       "format": "MD",
       "file": "downloads/docs/mini/TEST_AND_ACCEPTANCE.md",
       "description": "Протоколы M-T00…M-T11 и критерии допуска."
     },
     {
-      "title": "Риски и открытые вопросы",
+      "title": "Архив · Риски и открытые вопросы",
       "category": "KODA-mini",
       "format": "MD",
       "file": "downloads/docs/mini/RISKS_AND_OPEN_QUESTIONS.md",
       "description": "15 рисков, 14 неизвестных и способы их закрытия."
     },
     {
-      "title": "Смета mini · CSV",
+      "title": "Смета Compact",
       "category": "Закупки",
       "format": "CSV",
-      "file": "downloads/procurement/MINI_N8R2.csv",
-      "description": "39 позиций с доставкой, комплектностью, ссылками и условиями выбора."
+      "file": "downloads/procurement/COMPACT.csv",
+      "description": "22 позиции старта. Опции второго этапа указаны отдельно."
     },
     {
-      "title": "Единая закупка Mini",
+      "title": "Старт KODA-Compact",
       "category": "Закупки",
       "format": "MD",
-      "file": "downloads/procurement/KODA_MINI_PURCHASE_PLAN.md",
+      "file": "downloads/docs/mini/COMPACT.md",
       "description": "Состав корзины и ограничения перед оплатой."
     },
     {
-      "title": "Сценарии бюджета",
+      "title": "Архив · Сценарии бюджета",
       "category": "Закупки",
       "format": "MD",
       "file": "downloads/procurement/BUDGET.md",
@@ -284,14 +284,14 @@
       "description": "История инженерных ревизий и комплекта документации."
     },
     {
-      "title": "Инструменты Mini",
+      "title": "Инструменты Compact",
       "category": "Закупки",
       "format": "CSV",
-      "file": "downloads/procurement/MINI_TOOLS.csv",
+      "file": "downloads/procurement/COMPACT_TOOLS.csv",
       "description": "Минимум для сборки и доступ к стенду."
     },
     {
-      "title": "Mini N8R2",
+      "title": "Архив · Mini N8R2",
       "category": "Закупки",
       "format": "MD",
       "file": "downloads/docs/mini/N8R2.md",

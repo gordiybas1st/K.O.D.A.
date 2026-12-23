@@ -1,3 +1,6 @@
+
+> **Активный маршрут с 22.12.2026 — [KODA-Compact / MG90S](../../docs/mini/COMPACT.md).** Указания ниже для MG996R и 3S оставлены для истории. Не использовать для закупки Compact.
+
 > **Mini N8R2** · [Прошивка, стенд и расчёт 21 840 ₽](N8R2.md). CALCULATED по MINI_N8R2.csv. Физическая приёмка — EXPERIMENT_REQUIRED.
 
 # KODA-mini — технический проект

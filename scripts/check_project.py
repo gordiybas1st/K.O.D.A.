@@ -54,11 +54,32 @@ def check():
         assert total == int(r["Количество"])*int(r["Цена за ед. ₽"]), r["Наименование"]
         amounts[r["Категория"].capitalize()] += total
     budget = json.loads((ROOT/"app/src/data/site.json").read_text(encoding="utf8"))["budget"]
-    assert amounts == {c["name"]:c["amount"] for c in budget["categories"]}
-    assert sum(amounts.values()) == budget["base"] == 21840
+    assert sum(c["amount"] for c in budget["categories"]) == budget["base"]
+    assert sum(amounts.values()) == 21840
+    assert budget["servoCount"] == 14 and budget["baseServoPrice"] == 250
     assert amounts["Доставка"] == 350
     assert sum(r["Условие"]=="Стоп" for r in mini)==14
     print("Mini N8R2: 39 items, 21490 + 350 = 21840 RUB")
+
+    with (ROOT / "procurement/COMPACT.csv").open(encoding="utf-8-sig", newline="") as src:
+        compact = list(csv.DictReader(src, delimiter=";"))
+    assert len({r["ID"] for r in compact}) == len(compact)
+    costs = Counter()
+    for r in compact:
+        qty, price = int(r["Количество"]), int(r["Цена ₽"])
+        assert qty > 0 and price > 0 and int(r["Итого ₽"]) == qty * price, r["ID"]
+        assert (r["Блок"] == "Этап 2") == (r["Очередь"] == "2")
+        if r["Очередь"] != "2":
+            costs[r["Блок"]] += qty * price
+    assert sum(int(r["Количество"]) for r in compact if r["ID"] in {"C01","C02","C03"}) == 14
+    assert set(costs) == {"Робот", "Монтаж", "Доставка"}
+    assert sum(costs.values()) == budget["base"] == 14068 <= budget["limit"] == 15000
+    with (ROOT / "procurement/COMPACT_TOOLS.csv").open(encoding="utf-8-sig", newline="") as src:
+        tools = list(csv.DictReader(src, delimiter=";"))
+    assert {r["ID"]: int(r["План ₽"]) for r in tools if r["План ₽"]} == {
+        r["ID"]: int(r["Итого ₽"]) for r in compact if r["Блок"] == "Монтаж"
+    }
+    print("Compact: 14 MG90S, 14068 RUB incl. tools and shipping, 932 RUB reserve")
 
 
 if __name__ == "__main__":

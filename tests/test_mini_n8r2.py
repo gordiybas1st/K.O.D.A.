@@ -6,7 +6,7 @@ from pathlib import Path
 class MiniEstimate(unittest.TestCase):
     def test_published_estimate(self):
         root = Path(__file__).resolve().parents[1]
-        for name, count in (("MINI_N8R2.csv", 39), ("MINI_TOOLS.csv", 15)):
+        for name, count in (("MINI_N8R2.csv", 39), ("MINI_TOOLS.csv", 15), ("COMPACT.csv", 25), ("COMPACT_TOOLS.csv", 16)):
             path = Path("procurement") / name
             original = (root / path).read_bytes()
             for site in ("app", "docs"):

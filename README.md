@@ -1,10 +1,13 @@
-[Смета Mini](procurement/MINI_N8R2.csv) · [Инструменты](procurement/MINI_TOOLS.csv) · [Прошивка](firmware/mini/)
 
-> **Mini N8R2** · [Прошивка, стенд и расчёт 21 840 ₽](docs/mini/N8R2.md). CALCULATED по MINI_N8R2.csv. Физическая приёмка — EXPERIMENT_REQUIRED.
+> **Активный маршрут с 22.12.2026 — [KODA-Compact / MG90S](docs/mini/COMPACT.md).** Указания ниже для MG996R и 3S оставлены для истории. Не использовать для закупки Compact.
+
+[Смета Compact](procurement/COMPACT.csv) · [Архив MG996R](procurement/MINI_N8R2.csv) · [Инструменты Compact](procurement/COMPACT_TOOLS.csv) · [Механика SovGVD](mechanical/COMPACT_CHECK.md) · [Архив R01](mechanical/Mini-R01.zip) · [R02](reports/FL_R02.md) · [R03](reports/R03.md) · [Прошивка](firmware/mini/)
+
+> **Архив Mini N8R2** · [Прошивка, стенд и расчёт 21 840 ₽](docs/mini/N8R2.md). CALCULATED по MINI_N8R2.csv. Физическая приёмка — EXPERIMENT_REQUIRED.
 
 # KODA • инженерный проект робота-компаньона
 
-**Текущий этап — выбор привода и подготовка одной испытательной лапы.** Начните с [главного паспорта проекта](PROJECT_GUIDE.md) и [карты документации](docs/DOCUMENTATION_INDEX.md). Для бюджетного стартового маршрута подготовлен полный [комплект KODA-mini](docs/mini/FUNCTIONAL_SPEC.md), [отдельный BOM](procurement/MINI_N8R2.csv) и [план реализации](docs/mini/IMPLEMENTATION_PLAN.md). Полная версия сохранена как цель развития.
+**Первый этап — обмер одной MG90S и проверка стенда.** На робот, монтаж и доставку заложено 14 068 ₽ при лимите 15 000 ₽. Остаток 932 ₽ предполагает доступ к мастерской и заёмным приборам. Сначала подтвердить доступ и цены. [Порядок закупки и испытаний](docs/mini/COMPACT.md).
 
 ## Сайт проекта
 

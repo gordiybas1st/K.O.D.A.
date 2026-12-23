@@ -20,10 +20,10 @@ for (const resource of localResources) await access(path.resolve(app, resource))
 for (const document of site.documents) await access(path.resolve(app, document.file));
 
 const { budget } = site;
-assert(budget.base === 21840, "Изменилась базовая смета");
+assert(budget.base === 14068, "Изменилась базовая смета");
 assert(budget.base - budget.categories.reduce((sum, item) => sum + item.amount, 0) === 0, "Категории не сходятся с итогом");
-assert(budget.base - budget.limit === 6840, "Проверить превышение лимита Mini");
-assert(budget.base + budget.servoCount * (600 - budget.baseServoPrice) === 25200, "Сценарий 600 ₽ не равен 25 200 ₽");
+assert(budget.limit - budget.base === 932, "Проверить остаток лимита Mini");
+assert(budget.base + budget.servoCount * (600 - budget.baseServoPrice) === 18968, "Сценарий 600 ₽ не равен 18 968 ₽");
 assert(site.phases.length === 8, "Должно быть 8 этапов M0–M7");
 assert(site.documents.length === 20, "В каталоге должно быть 20 документов");
 
